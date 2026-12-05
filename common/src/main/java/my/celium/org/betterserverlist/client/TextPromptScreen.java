@@ -7,12 +7,13 @@ import my.celium.org.client.MycelTheme;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
+import my.celium.org.betterserverlist.compat.CompatScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
 /** Asks for one line of text (a name or a note), then returns to the parent. Client only. */
-final class TextPromptScreen extends Screen {
+final class TextPromptScreen extends CompatScreen {
     private static final int BOX_W = 240;
 
     private final Screen parent;
@@ -89,7 +90,7 @@ final class TextPromptScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
+    protected void extract(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
         gfx.fill(0, 0, width, height, MycelTheme.SHADE);
         int w = Math.min(BOX_W, width - 32);
         int x = (width - w) / 2;
@@ -100,6 +101,6 @@ final class TextPromptScreen extends Screen {
         boolean focused = box != null && box.isFocused();
         gfx.fill(x, y, x + w, y + 20, focused ? MycelTheme.ACCENT : MycelTheme.BORDER);
         gfx.fill(x + 1, y + 1, x + w - 1, y + 19, 0xFF1B1B1B);
-        super.extractRenderState(gfx, mouseX, mouseY, a);
+        extractWidgets(gfx, mouseX, mouseY, a);
     }
 }

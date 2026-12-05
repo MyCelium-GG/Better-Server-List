@@ -32,11 +32,12 @@ import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.DirectJoinServerScreen;
 import net.minecraft.client.gui.screens.ManageServerScreen;
 import net.minecraft.client.gui.screens.Screen;
+import my.celium.org.betterserverlist.compat.CompatScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
-import net.minecraft.client.renderer.RenderPipelines;
+import my.celium.org.betterserverlist.compat.Pipelines;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.client.server.LanServer;
 import net.minecraft.client.server.LanServerDetection;
@@ -58,7 +59,7 @@ import net.minecraft.util.Util;
  * refreshes, Ctrl+F or just typing searches, Ctrl+C copies the address.
  * Client only.
  */
-public final class ServerListScreen extends Screen {
+public final class ServerListScreen extends CompatScreen {
     static final int TITLE_BAR = 20;
     static final int FOOTER = 28;
     static final int TOOL_Y = TITLE_BAR + 7;
@@ -854,7 +855,7 @@ public final class ServerListScreen extends Screen {
     // ================================================================ render
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
+    protected void extract(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
         if (rowsDirty) {
             rebuild();
         }
@@ -875,7 +876,7 @@ public final class ServerListScreen extends Screen {
         gfx.fill(0, panelBottom(), width, panelBottom() + 1, HAIRLINE);
         gfx.fill(0, panelBottom() + 1, width, height, SIDEBAR);
         renderToolbar(gfx, mx, my);
-        super.extractRenderState(gfx, mx, my, a);
+        extractWidgets(gfx, mx, my, a);
         renderSidebar(gfx, mx, my, mouseX, mouseY);
         renderLines(gfx, mx, my);
         if (dragging) {
@@ -1081,12 +1082,12 @@ public final class ServerListScreen extends Screen {
         }
         int ix = x0 + 4;
         int iy = y + 2;
-        gfx.blit(RenderPipelines.GUI_TEXTURED, pings.icon(server), ix, iy, 0.0F, 0.0F, ICON, ICON, ICON, ICON);
+        gfx.blit(Pipelines.TEXTURED, pings.icon(server), ix, iy, 0.0F, 0.0F, ICON, ICON, ICON, ICON);
 
         // Right side: players, then the ping bars.
         int pingX = x1 - 12;
         Identifier status = statusSprite(data, index);
-        gfx.blitSprite(RenderPipelines.GUI_TEXTURED, status, pingX, y + 4, 10, 8);
+        gfx.blitSprite(Pipelines.TEXTURED, status, pingX, y + 4, 10, 8);
         Component players = data.state() == ServerData.State.INCOMPATIBLE
                 ? data.version.copy().withStyle(ChatFormatting.RED) : data.status;
         int playersW = players == null ? 0 : font.width(players);
@@ -1123,7 +1124,7 @@ public final class ServerListScreen extends Screen {
         if (hover && !dragging) {
             boolean overIcon = inside(mx, my, ix, iy, ICON, ICON);
             gfx.fill(ix, iy, ix + ICON, iy + ICON, 0xA0909090);
-            gfx.blitSprite(RenderPipelines.GUI_TEXTURED, overIcon ? JOIN_HIGHLIGHTED : JOIN, ix, iy, ICON, ICON);
+            gfx.blitSprite(Pipelines.TEXTURED, overIcon ? JOIN_HIGHLIGHTED : JOIN, ix, iy, ICON, ICON);
             if (overStar) {
                 gfx.setTooltipForNextFrame(font, Component.literal(tr(server.pinned ? "menu.unpin" : "menu.pin")), mx, my);
             } else if (inside(mx, my, pingX, y + 3, 10, 8)) {
@@ -1228,7 +1229,7 @@ public final class ServerListScreen extends Screen {
         if (hover && !dragging) {
             boolean overIcon = inside(mx, my, ix, y + 2, ICON, ICON);
             gfx.fill(ix, y + 2, ix + ICON, y + 2 + ICON, 0xA0909090);
-            gfx.blitSprite(RenderPipelines.GUI_TEXTURED, overIcon ? JOIN_HIGHLIGHTED : JOIN, ix, y + 2, ICON, ICON);
+            gfx.blitSprite(Pipelines.TEXTURED, overIcon ? JOIN_HIGHLIGHTED : JOIN, ix, y + 2, ICON, ICON);
         }
     }
 
