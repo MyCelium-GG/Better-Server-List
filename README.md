@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.curseforge.com/minecraft/mc-mods/better-server-list"><img src="https://img.shields.io/curseforge/dt/1762891?style=flat-square&logo=curseforge&logoColor=white&label=downloads&color=F16436" alt="CurseForge downloads"></a>
-  <a href="https://www.curseforge.com/minecraft/mc-mods/better-server-list/files"><img src="https://img.shields.io/badge/Minecraft-26.1%20--%2026.3-62B47A?style=flat-square" alt="Minecraft 26.1 to 26.3"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/better-server-list/files"><img src="https://img.shields.io/badge/Minecraft-26.1%20--%2026.4-62B47A?style=flat-square" alt="Minecraft 26.1 to 26.4"></a>
   <img src="https://img.shields.io/badge/loaders-Fabric%2C%20Forge%2C%20NeoForge-1E88E5?style=flat-square" alt="Fabric, Forge, NeoForge">
   <img src="https://img.shields.io/badge/side-client%20only-8E44AD?style=flat-square" alt="Client only">
   <img src="https://img.shields.io/badge/Java-25-E76F00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 25">
@@ -25,7 +25,7 @@
 
 <img src="https://raw.githubusercontent.com/MyCelium-GG/Better-Server-List/74d27e735d42/docs/img/banners/behavior-table.svg" alt="Behavior table: Typing, Ctrl+F, Search; Up / Down, Select the previous / next server; Shift + Up / Down, Move the selected server within its section; Enter, Join (from the search box: the first match); Delete, Delete the selected server; F2, Edit the selected server; Ctrl+C, Copy the selected server's address; F5, Ping every server again; Esc, Clear the search, close a menu, or go back" width="100%">
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Better-Server-List/74d27e735d42/docs/img/banners/behavior-box-2.svg" alt="Where your servers live:  config/betterserverlist-servers.json: lists, categories, pins, notes, play history, sort and filter. Written atomically; a file that no longer parses is kept as .broken and the lists are rebuilt from servers.dat. servers.dat (vanilla): kept in step with every change. It lists each address once, in list order, and still stores what the game remembers per server (icon, reso" width="100%">
+<img src="https://raw.githubusercontent.com/MyCelium-GG/Better-Server-List/main/docs/img/banners/behavior-box-2.svg" alt="Where your servers live:  config/betterserverlist-servers.json: lists, categories, pins, notes, play history, sort and filter. Written atomically; a file that no longer parses is kept as .broken and the lists are rebuilt from servers.dat. servers.dat (vanilla): kept in step with every change. It lists each address once, in list order, and still stores what the game remembers per server (icon, reso" width="100%">
 
 ![Anonymous stats](https://raw.githubusercontent.com/MyCelium-GG/Better-Server-List/74d27e735d42/docs/img/banners/anonymous-stats.svg)
 
